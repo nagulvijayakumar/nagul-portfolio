@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nagul's engineering portfolio — VLSI student, hardware prototyping and embedded systems projects.">
+  <title>Nagul | Engineering Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#17243b;--muted:#64748b;--blue:#2563eb;--blue2:#0ea5e9;--pale:#eff6ff;--line:#e2e8f0;--white:#fff;--bg:#f8fafc;--shadow:0 18px 55px rgba(30,64,175,.09)}
+    *{box-sizing:border-box;scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif;line-height:1.65}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1120px,90%);margin:auto}
+    header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(226,232,240,.8)}
+    nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{font:700 1.45rem "Space Grotesk";letter-spacing:-.06em}.brand span{color:var(--blue)}
+    .navlinks{display:flex;gap:25px;align-items:center;color:#475569;font-size:.9rem;font-weight:600}
+    .navlinks a:hover{color:var(--blue)}
+    .menu{display:none;border:0;background:var(--pale);padding:10px;border-radius:10px;color:var(--blue);font-size:1.1rem}
+    .hero{padding:92px 0 78px;display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:55px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;background:#eaf2ff;color:#1d4ed8;padding:8px 13px;border-radius:999px;font-size:.78rem;font-weight:700;letter-spacing:.04em}
+    .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px #dcfce7}
+    h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.15;letter-spacing:-.045em}
+    h1{font-size:clamp(3rem,6.4vw,5.3rem);margin:22px 0 18px}h1 span{color:var(--blue)}
+    .hero p{font-size:1.08rem;color:var(--muted);max-width:620px;margin:0}
+    .actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 19px;border-radius:12px;font-weight:700;font-size:.92rem;transition:.2s;border:1px solid transparent}
+    .btn.primary{background:var(--blue);color:white;box-shadow:0 9px 22px rgba(37,99,235,.2)}.btn.primary:hover{background:#1d4ed8;transform:translateY(-2px)}
+    .btn.secondary{background:white;border-color:var(--line);color:var(--ink)}.btn.secondary:hover{border-color:#93c5fd;transform:translateY(-2px)}
+    .hero-card{background:linear-gradient(145deg,#dbeafe,#f0f9ff 58%,#fff);border:1px solid #dbeafe;border-radius:30px;padding:27px;min-height:365px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+    .hero-card:before,.hero-card:after{content:"";position:absolute;border:1px solid rgba(37,99,235,.13);border-radius:50%;width:270px;height:270px;right:-85px;top:-100px}
+    .hero-card:after{width:190px;height:190px;right:-44px;top:-60px}
+    .monogram{height:170px;width:170px;border-radius:32px;background:linear-gradient(145deg,#2563eb,#0ea5e9);color:white;display:grid;place-items:center;font:700 5rem "Space Grotesk";margin:28px auto 20px;box-shadow:0 20px 35px rgba(37,99,235,.25);transform:rotate(-5deg)}
+    .hero-card .mini{text-align:center;position:relative;z-index:1}.hero-card h3{margin:0;font-size:1.4rem}.hero-card p{font-size:.9rem;margin:6px auto 0;color:#52647e}
+    .float-tag{position:absolute;z-index:2;background:white;border:1px solid #dbeafe;padding:9px 13px;border-radius:12px;font-size:.78rem;font-weight:700;box-shadow:0 8px 22px #1e40af12}
+    .tag-one{left:16px;top:48%}.tag-two{right:16px;bottom:25%}
+    section{padding:78px 0}.section-head{margin-bottom:32px}.kicker{color:var(--blue);font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.14em}
+    h2{font-size:clamp(2rem,4vw,2.8rem);margin:9px 0 10px}.section-head p{color:var(--muted);margin:0;max-width:650px}
+    .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:26px}
+    .panel{background:white;border:1px solid var(--line);border-radius:20px;padding:27px;box-shadow:0 8px 25px rgba(15,23,42,.025)}
+    .panel p{color:var(--muted);margin:0 0 12px}.facts{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+    .fact{padding:17px;background:#f8fbff;border:1px solid #e5efff;border-radius:14px}.fact strong{display:block;font-size:.88rem}.fact span{color:var(--muted);font-size:.82rem}
+    .skill-list{display:flex;flex-wrap:wrap;gap:10px}.chip{padding:9px 13px;border:1px solid #dbeafe;background:#f1f7ff;color:#2454a6;border-radius:10px;font-size:.86rem;font-weight:600}
+    .project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .project{background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.25s}.project:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#bfdbfe}
+    .project-top{height:142px;background:linear-gradient(135deg,#dbeafe,#eff6ff);display:grid;place-items:center;color:#2563eb;font-size:2.7rem;position:relative}
+    .project-top:after{content:"";position:absolute;width:95px;height:95px;border:1px solid #93c5fd;border-radius:24px;transform:rotate(25deg);opacity:.5}
+    .project-body{padding:21px}.project h3{font-size:1.17rem;margin:0 0 9px}.project p{font-size:.89rem;color:var(--muted);margin:0 0 15px}
+    .project .chip{font-size:.72rem;padding:6px 9px}
+    .achievement{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start}.award{width:54px;height:54px;border-radius:16px;background:#fff7ed;color:#ea580c;display:grid;place-items:center;font-size:1.5rem}
+    .achievement h3{font-size:1.2rem;margin:1px 0 7px}.achievement p{color:var(--muted);margin:0;font-size:.92rem}
+    .timeline{display:grid;gap:14px}.timeline-item{border-left:3px solid #bfdbfe;padding:3px 0 3px 18px}.timeline-item strong{display:block}.timeline-item span{font-size:.86rem;color:var(--muted)}
+    .contact-box{background:linear-gradient(120deg,#eff6ff,#f0f9ff);border:1px solid #dbeafe;border-radius:24px;padding:36px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+    .contact-box p{color:var(--muted);margin:8px 0 0}.contact-links{display:flex;gap:10px;flex-wrap:wrap}
+    footer{padding:27px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.84rem}.footer-row{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    .edit-note{margin-top:15px;font-size:.78rem;color:#64748b}
+    @media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:65px}.hero-card{max-width:500px;width:100%;margin:auto}.project-grid{grid-template-columns:1fr 1fr}.about-grid{grid-template-columns:1fr}.contact-box{align-items:flex-start;flex-direction:column}}
+    @media(max-width:600px){.navlinks{display:none;position:absolute;top:73px;left:0;right:0;background:white;padding:20px 5%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.menu{display:block}.project-grid{grid-template-columns:1fr}.hero{padding:54px 0}.hero-card{min-height:320px}.monogram{height:140px;width:140px;font-size:4rem}.tag-one{top:47%}section{padding:58px 0}.facts{grid-template-columns:1fr 1fr}.contact-box{padding:25px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#home">N<span>.</span></a>
+      <div class="navlinks" id="navlinks">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#achievements">Achievements</a><a href="#contact">Contact</a>
+      </div>
+      <button class="menu" id="menu" aria-label="Toggle navigation">☰</button>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap hero" id="home">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> OPEN TO LEARNING & COLLABORATION</div>
+      <h1>Hi, I'm <span>Nagul.</span><br>Engineer in the making.</h1>
+      <p>First-year B.E. VLSI student at KPR Institute of Engineering and Technology, interested in electronics, embedded systems and building practical hardware solutions for real-world problems.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">Explore my projects <span>↗</span></a>
+        <a class="btn secondary" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="float-tag tag-one">⚡ Hardware projects</div>
+      <div class="monogram">N</div>
+      <div class="mini"><h3>Nagul</h3><p>B.E. VLSI Engineering Student</p></div>
+      <div class="float-tag tag-two">⌁ Curious builder</div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head"><div class="kicker">A little introduction</div><h2>About me</h2><p>Learning engineering by turning ideas into working prototypes.</p></div>
+      <div class="about-grid">
+        <div class="panel">
+          <p>I'm Nagul, a first-year B.E. VLSI student at KPR Institute of Engineering and Technology. I enjoy exploring how electronic systems work and applying what I learn through hands-on projects.</p>
+          <p>My project experience includes fingerprint-based access control, RFID-based attendance and an automated cooker safety concept. I am continuously developing my skills in programming, embedded systems and circuit design.</p>
+        </div>
+        <div class="panel facts">
+          <div class="fact"><strong>Education</strong><span>B.E. VLSI</span></div>
+          <div class="fact"><strong>Institution</strong><span>KPRIET</span></div>
+          <div class="fact"><strong>Focus</strong><span>Embedded & Electronics</span></div>
+          <div class="fact"><strong>Languages</strong><span>Tamil, English</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" style="background:#f1f5f9">
+    <div class="wrap">
+      <div class="section-head"><div class="kicker">What I'm learning</div><h2>Skills & interests</h2><p>A growing toolkit for designing, programming and prototyping electronic systems.</p></div>
+      <div class="panel">
+        <div class="skill-list">
+          <span class="chip">C Programming</span><span class="chip">Arduino</span><span class="chip">Embedded Systems</span><span class="chip">Basic Electronics</span><span class="chip">MATLAB</span><span class="chip">Simulink</span><span class="chip">Circuit Prototyping</span><span class="chip">Problem Solving</span><span class="chip">HTML & CSS</span>
+        </div>
+        <p class="edit-note">Skill levels can be added later as you gain more experience.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head"><div class="kicker">Built and explored</div><h2>Featured projects</h2><p>Selected hands-on projects focused on security, automation and everyday problem-solving.</p></div>
+      <div class="project-grid">
+        <article class="project"><div class="project-top">⌁</div><div class="project-body"><h3>Smart Cooker Whistle Counter</h3><p>An automated cooker safety prototype that detects cooker whistle activity and uses a servo mechanism to turn the stove knob off at a selected target.</p><span class="chip">Arduino</span> <span class="chip">ESP32</span> <span class="chip">Automation</span></div></article>
+        <article class="project"><div class="project-top">▣</div><div class="project-body"><h3>Fingerprint-Based Smart Locker</h3><p>A biometric locker system using an R307 fingerprint sensor, LCD feedback and a relay-controlled solenoid lock for access control.</p><span class="chip">Arduino</span> <span class="chip">R307</span> <span class="chip">Security</span></div></article>
+        <article class="project"><div class="project-top">▤</div><div class="project-body"><h3>Smart RFID Attendance System</h3><p>An RFID-based attendance prototype designed to identify users through cards and display attendance information.</p><span class="chip">RFID</span> <span class="chip">Arduino</span> <span class="chip">LCD</span></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="achievements" style="background:#f1f5f9">
+    <div class="wrap">
+      <div class="section-head"><div class="kicker">Milestones</div><h2>Achievements & learning</h2><p>Experiences that encourage me to keep building and improving.</p></div>
+      <div class="about-grid">
+        <div class="panel achievement"><div class="award">🏆</div><div><h3>Winner – FUSION 2026</h3><p>Won the 24-Hours Hardware Hackathon at KPR Institute of Engineering and Technology, under Theme 9: Smart Home and Consumer Electronics, with the Smart Cooker Whistle Counter project.</p></div></div>
+        <div class="panel">
+          <div class="timeline">
+            <div class="timeline-item"><strong>Simulink Onramp</strong><span>Completed online introductory learning.</span></div>
+            <div class="timeline-item"><strong>Technical workshop participation</strong><span>Building practical knowledge through workshops.</span></div>
+            <div class="timeline-item"><strong>Hands-on hardware prototyping</strong><span>Developing and documenting electronics projects.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-box">
+        <div><div class="kicker">Let's connect</div><h2 style="margin-bottom:0">Have an idea or opportunity?</h2><p>I'm happy to connect, learn and collaborate on meaningful projects.</p></div>
+        <div class="contact-links">
+          <a class="btn primary" href="mailto:your.email@example.com">Email me ↗</a>
+          <a class="btn secondary" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn secondary" href="https://github.com/" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+      <p class="edit-note">Before publishing: replace the sample email and social links with your actual profile URLs. Add your resume PDF if you want a download button.</p>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap footer-row"><span>© <span id="year"></span> Nagul. All rights reserved.</span><span>Designed with curiosity · Built for the future</span></div></footer>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const menu = document.getElementById('menu');
+  const links = document.getElementById('navlinks');
+  menu.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+</script>
+</body>
+</html>
